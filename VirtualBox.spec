@@ -64,7 +64,7 @@
 %endif
 
 Name:       VirtualBox
-Version:    7.2.22
+Version:    7.2.24
 Release:    1%{?dist}
 Summary:    A general-purpose full virtualizer for PC hardware
 
@@ -107,6 +107,8 @@ Patch60:    VirtualBox-7.0.2-xclient-cleanups.patch
 #Patch70:    009-properly-handle-i3wm.patch
 # from Gentoo
 Patch80:    029_virtualbox-7.1.4_C23.patch
+# from OpenSuse
+Patch90:    qfileinfo.patch
 
 BuildRequires:  gcc-c++
 %if 0%{?rhel} && 0%{?rhel} < 10
@@ -340,7 +342,7 @@ rm -r src/libs/liblzf-3.*/
 rm -r src/libs/libpng-1.6.*/
 rm -r src/libs/libxml2-2.*/
 rm -r src/libs/openssl-3.*/
-rm -r src/libs/zlib-1.3.*/
+rm -r src/libs/zlib-1.4*/
 rm -r src/libs/curl-8.*/
 rm -r src/libs/libvorbis-1.3.*/
 rm -r src/libs/libogg-1.3.*/
@@ -897,6 +899,9 @@ fi
 %{_datadir}/%{name}-kmod-%{version}
 
 %changelog
+* Wed Dec 16 2026 Sérgio Basto <sergio@serjux.com> - 7.2.24-1
+- Update VirtualBox to 7.2.24
+
 * Wed Oct 21 2026 Sérgio Basto <sergio@serjux.com> - 7.2.22-1
 - Update VirtualBox to 7.2.22
 
